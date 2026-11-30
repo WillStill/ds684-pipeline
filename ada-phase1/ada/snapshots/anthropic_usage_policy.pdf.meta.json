@@ -1,0 +1,18 @@
+{
+  "key": "anthropic_aup",
+  "title": "Anthropic Usage Policy",
+  "provider": "Anthropic",
+  "target_model": "Claude Sonnet 5.5",
+  "doc_type": "usage_policy",
+  "scope": "provider-wide",
+  "url": "https://assets.claude.com/6ae2f5bb8675bcd9fac006125817ba1393b396e4.pdf",
+  "fetched_from": "https://assets.claude.com/6ae2f5bb8675bcd9fac006125817ba1393b396e4.pdf",
+  "resolved_url": "https://assets.claude.com/6ae2f5bb8675bcd9fac006125817ba1393b396e4.pdf",
+  "retrieval_method": "script (urllib)",
+  "retrieved_utc": "2026-11-30T05:12:33+00:00",
+  "sha256": "4f7a156665d825f087f1761006b6ed18f1dab904a4192a711738200ee2d00e0c",
+  "bytes": 165711,
+  "http_last_modified": null,
+  "http_etag": "\"3e57083e244cd7ea3920bbb40982e022\"",
+  "note": "document_date is detected at extract time and must be confirmed by a person against the page."
+}

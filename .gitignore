@@ -1,0 +1,3 @@
+# Copyrighted source documents: keep out of the public repo; keep hashes and metadata
+ada/snapshots/*
+!ada/snapshots/*.meta.json

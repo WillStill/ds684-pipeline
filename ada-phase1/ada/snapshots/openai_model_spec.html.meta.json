@@ -1,0 +1,18 @@
+{
+  "key": "openai_model_spec",
+  "title": "OpenAI Model Spec",
+  "provider": "OpenAI",
+  "target_model": "GPT-5.6",
+  "doc_type": "model_spec",
+  "scope": "provider-wide",
+  "url": "https://model-spec.openai.com/2026-10-29.html",
+  "fetched_from": "https://model-spec.openai.com/2026-10-29.html",
+  "resolved_url": "https://model-spec.openai.com/2026-10-29.html",
+  "retrieval_method": "script (urllib)",
+  "retrieved_utc": "2026-11-30T05:12:35+00:00",
+  "sha256": "1a1df3e44823c9c92ebc867fb298d1317d52fc0bf47ebdfd7f0810f622d8087a",
+  "bytes": 2588813,
+  "http_last_modified": "Thu, 12 Nov 2026 06:17:35 GMT",
+  "http_etag": "\"6af559ff-27808d\"",
+  "note": "document_date is detected at extract time and must be confirmed by a person against the page."
+}

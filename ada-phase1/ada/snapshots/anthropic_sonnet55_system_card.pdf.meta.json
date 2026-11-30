@@ -1,0 +1,18 @@
+{
+  "key": "anthropic_sonnet55_card",
+  "title": "System Card: Claude Sonnet 5.5",
+  "provider": "Anthropic",
+  "target_model": "Claude Sonnet 5.5",
+  "doc_type": "system_card",
+  "scope": "model-specific",
+  "url": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf",
+  "fetched_from": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf",
+  "resolved_url": "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf",
+  "retrieval_method": "script (urllib)",
+  "retrieved_utc": "2026-11-30T05:12:34+00:00",
+  "sha256": "89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785",
+  "bytes": 13101289,
+  "http_last_modified": null,
+  "http_etag": "\"0b0553b9fcee9bc232f3fad0adb4703a\"",
+  "note": "document_date is detected at extract time and must be confirmed by a person against the page."
+}

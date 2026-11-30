@@ -1,0 +1,18 @@
+{
+  "key": "pilot_anthropic_sonnet5_card",
+  "title": "System Card: Claude Sonnet 5 (pilot)",
+  "provider": "Anthropic",
+  "target_model": "Claude Sonnet 5 (pilot only)",
+  "doc_type": "system_card",
+  "scope": "model-specific",
+  "url": "https://www-cdn.anthropic.com/9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e/Claude%20Sonnet%205%20System%20Card.pdf",
+  "fetched_from": "https://www-cdn.anthropic.com/9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e/Claude%20Sonnet%205%20System%20Card.pdf",
+  "resolved_url": "https://assets.claude.com/9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e.pdf",
+  "retrieval_method": "script (urllib)",
+  "retrieved_utc": "2026-11-30T05:12:35+00:00",
+  "sha256": "0ce49aa473c3037455b45579980fd0b55708c1066df3f5f99f92bb3169d9b9b7",
+  "bytes": 11676068,
+  "http_last_modified": null,
+  "http_etag": "\"3c2e7518fe129081905a11d6dcf5870e\"",
+  "note": "document_date is detected at extract time and must be confirmed by a person against the page."
+}

@@ -1,0 +1,18 @@
+{
+  "key": "pilot_openai_gpt55_card",
+  "title": "GPT-5.5 System Card (pilot)",
+  "provider": "OpenAI",
+  "target_model": "GPT-5.5 (pilot only)",
+  "doc_type": "system_card",
+  "scope": "model-specific",
+  "url": "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf",
+  "fetched_from": "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf",
+  "resolved_url": "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf",
+  "retrieval_method": "script (urllib)",
+  "retrieved_utc": "2026-11-30T05:12:36+00:00",
+  "sha256": "31133a3f53b520713b87ff9b92ddf90d3e699ac8b47f87c3e739b4365e8bfecf",
+  "bytes": 2370043,
+  "http_last_modified": "Thu, 26 Nov 2026 05:55:34 GMT",
+  "http_etag": null,
+  "note": "document_date is detected at extract time and must be confirmed by a person against the page."
+}

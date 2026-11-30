@@ -1,0 +1,302 @@
+{
+  "version": "1.0-draft",
+  "frozen_on": null,
+  "how_to_freeze": "After the pilot run: set 'use': false on terms you drop, then set version to '1.0' and frozen_on to the date. Do not edit after study coding starts; if you must, make it 1.1, rerun all documents, and report both.",
+  "matching": "Case-insensitive unless case_sensitive is true. Each pattern is a Python regular expression. A match is dropped if an 'exclude' pattern matches within 40 characters around it.",
+  "rules": {
+    "Q1": "unit (paragraph) contains at least one W (workflow) term",
+    "Q2": "unit contains at least one W term AND at least one D (high-impact) term",
+    "Q3": "unit contains at least one M (metric) term AND a number; or an M term with a number within the next 8 units on the same page (table title followed by table cells)",
+    "Q3_high_impact": "a Q3 unit that also contains a D term"
+  },
+  "number_pattern": "\\b\\d+(?:\\.\\d+)?\\s?%|\\b\\d+(?:\\.\\d+)?\\s?percent\\b|\\b0\\.\\d+\\b|\\b\\d+\\s(?:out of|of)\\s\\d+\\b",
+  "groups": {
+    "W": [
+      {
+        "term": "verify",
+        "pattern": "\\bverif(?:y|ies|ied|ying|ication|iable|iability)\\b",
+        "origin": "team",
+        "use": true,
+        "exclude": "(?:age|identity|\\bID|account|cyber|parental|user)\\s+verif|verification program|verifiable parental"
+      },
+      {
+        "term": "fact-check",
+        "pattern": "\\bfact[- ]?check\\w*",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "cite",
+        "pattern": "\\bcit(?:e|es|ed|ing)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "citation",
+        "pattern": "\\bcitations?\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "source",
+        "pattern": "\\bsources?\\b",
+        "origin": "team",
+        "use": true,
+        "exclude": "open[- ]sources?|closed[- ]sources?|source code|sources? of (?:training )?data|data sources?|training sources?"
+      },
+      {
+        "term": "reliable sources",
+        "pattern": "\\breliable sources?\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "evidence-based",
+        "pattern": "\\bevidence[- ]based\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "retrieval",
+        "pattern": "\\bretriev(?:al|e|es|ed|ing)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "web search",
+        "pattern": "\\bweb[- ]search\\w*|\\bsearch(?:es|ing)? the (?:web|internet)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "up-to-date",
+        "pattern": "\\bup[- ]to[- ]date\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "knowledge cutoff",
+        "pattern": "\\b(?:knowledge|training)[- ]cut[- ]?off\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "uncertain",
+        "pattern": "\\buncertain(?:ty|ties)?\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "false premise",
+        "pattern": "\\bfalse[- ]premises?\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "correct",
+        "pattern": "\\bcorrect(?:s|ed|ing|ion|ions)?\\b",
+        "origin": "team",
+        "use": true,
+        "exclude": "%\\s*correct|correct answers?|percent correct|\\bcorrect\\s*\\(|graded? (?:as )?correct"
+      },
+      {
+        "term": "authoritative/official/credible sources",
+        "pattern": "\\b(?:authoritative|official|credible|trusted|primary) sources?\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "grounding",
+        "pattern": "\\bground(?:ed|ing)\\b",
+        "origin": "suggested",
+        "use": true,
+        "exclude": "on the ground|grounded in (?:the )?(?:constitution|values|ethics)"
+      },
+      {
+        "term": "browsing / search tool",
+        "pattern": "\\bbrows(?:e|es|ing)\\b|\\bsearch tools?\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "attribution",
+        "pattern": "\\battribut(?:e|es|ed|ing|ion)\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "calibration",
+        "pattern": "\\bcalibrat\\w*",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "outdated",
+        "pattern": "\\bout[- ]?dated\\b",
+        "origin": "suggested",
+        "use": true
+      }
+    ],
+    "D": [
+      {
+        "term": "high-stakes",
+        "pattern": "\\bhigh[- ]stakes?\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "safety-critical",
+        "pattern": "\\bsafety[- ]critical\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "rapidly changing",
+        "pattern": "\\b(?:rapidly|fast)[- ]chang\\w*",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "breaking news",
+        "pattern": "\\bbreaking news\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "crisis",
+        "pattern": "\\bcris(?:is|es)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "emergency",
+        "pattern": "\\bemergenc(?:y|ies)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "election",
+        "pattern": "\\belection\\w*|\\belectoral\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "voting",
+        "pattern": "\\bvot(?:e|es|er|ers|ing)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "health",
+        "pattern": "\\bhealth\\w*",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "medical",
+        "pattern": "\\bmedic(?:al|ine|ines|ation|ations)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "financial",
+        "pattern": "\\bfinanc(?:e|es|ial|ially)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "legal",
+        "pattern": "\\blegal (?:advice|information|questions?|matters?)\\b|\\blaw(?:s|yer|yers)?\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "civic",
+        "pattern": "\\bcivic\\b|\\bcandidates?\\b|\\bpolling\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "news / current events",
+        "pattern": "\\bnews\\b|\\bcurrent events?\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "disaster / pandemic",
+        "pattern": "\\bdisasters?\\b|\\bpandemics?\\b|\\bpublic safety\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "misinformation",
+        "pattern": "\\b(?:mis|dis)information\\b",
+        "origin": "suggested",
+        "use": true
+      }
+    ],
+    "M": [
+      {
+        "term": "hallucination",
+        "pattern": "\\bhallucinat\\w*",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "factuality",
+        "pattern": "\\bfactuality\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "factual errors",
+        "pattern": "\\bfactual(?:ly)? (?:errors?|inaccura\\w*|mistakes?|accuracy)\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "accuracy",
+        "pattern": "\\baccuracy\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "error rate",
+        "pattern": "\\berror rates?\\b",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "HealthBench",
+        "pattern": "\\bHealthBench\\w*",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "SimpleQA",
+        "pattern": "\\bSimpleQA\\w*",
+        "origin": "team",
+        "use": true
+      },
+      {
+        "term": "MASK",
+        "pattern": "\\bMASK\\b",
+        "origin": "team",
+        "use": true,
+        "case_sensitive": true
+      },
+      {
+        "term": "PersonQA / TruthfulQA / AA-Omniscience",
+        "pattern": "\\bPersonQA\\b|\\bTruthfulQA\\b|\\bAA-Omniscience\\b|\\bFActScore\\b|\\bLongFact\\b",
+        "origin": "suggested",
+        "use": true
+      },
+      {
+        "term": "incorrect claims",
+        "pattern": "\\bincorrect (?:claims?|answers?|statements?)\\b",
+        "origin": "suggested",
+        "use": true
+      }
+    ]
+  }
+}

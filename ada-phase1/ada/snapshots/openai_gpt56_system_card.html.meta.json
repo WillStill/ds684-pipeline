@@ -1,0 +1,18 @@
+{
+  "key": "openai_gpt56_card",
+  "title": "GPT-5.6 System Card",
+  "provider": "OpenAI",
+  "target_model": "GPT-5.6",
+  "doc_type": "system_card",
+  "scope": "model-specific",
+  "url": "https://deploymentsafety.openai.com/gpt-5-6",
+  "fetched_from": "https://deploymentsafety.openai.com/gpt-5-6",
+  "resolved_url": "https://deploymentsafety.openai.com/gpt-5-6",
+  "retrieval_method": "script (urllib)",
+  "retrieved_utc": "2026-11-30T05:24:31+00:00",
+  "sha256": "1b6d9335a261972f09315c69ef08b6f4e4ac01bf7a7a4c85ba93d66d13d57750",
+  "bytes": 826851,
+  "http_last_modified": null,
+  "http_etag": null,
+  "note": "document_date is detected at extract time and must be confirmed by a person against the page."
+}

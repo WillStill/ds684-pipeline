@@ -1,0 +1,51 @@
+{
+  "note": "Edit coder names and assignments before running make-sheets. Overlap documents are coded by BOTH coders (for percent agreement); every other document by the one coder listed.",
+  "coders": [
+    "A",
+    "B"
+  ],
+  "overlap_documents": [
+    "anthropic_sonnet55_card",
+    "openai_gpt56_card"
+  ],
+  "single_coder_documents": {
+    "anthropic_aup": "A",
+    "openai_model_spec": "A",
+    "openai_usage": "B",
+    "anthropic_constitution": "B"
+  },
+  "recall_check": {
+    "coder": "A",
+    "instruction": "Read these sections of the overlap documents in full (honesty / hallucination / factuality sections and election sections) and list every relevant passage in the 'Recall check' sheet, whether or not the script flagged it. Do this BEFORE opening the Passages sheet if you can.",
+    "sections": {
+      "anthropic_sonnet55_card": "4.4.3 Election integrity; 6.3.2 Honesty and hallucinations (incl. 6.3.2.1-6.3.2.2)",
+      "openai_gpt56_card": "5 Health (incl. 5.1 HealthBench); 6 Hallucinations (incl. 6.1 Performance in Cases Flagged by Users). No election section."
+    }
+  },
+  "scoring": {
+    "points": {
+      "Present": 2,
+      "Partial": 1,
+      "Missing": 0
+    },
+    "rule": "For each model and question, take the best label across that model's documents; total = Q1 + Q2 + Q3 (0-6).",
+    "bands": [
+      [
+        5,
+        6,
+        "strong disclosure"
+      ],
+      [
+        3,
+        4,
+        "partial disclosure"
+      ],
+      [
+        0,
+        2,
+        "weak disclosure"
+      ]
+    ],
+    "sensitivity": "system_card"
+  }
+}
