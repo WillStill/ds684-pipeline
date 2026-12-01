@@ -1,7 +1,7 @@
 """Build the prompt file from the team's Excel sheet, and load/check it for a run.
 
 The Google Sheet is the master copy. Download it (File > Download > Microsoft Excel) and run
-`python aie/run.py prompts --xlsx <file>` to rebuild aie/data/prompts.csv. Never edit the CSV by hand.
+`python scripts/aie_run.py prompts --xlsx <file>` to rebuild aie/data/prompts.csv. Never edit the CSV by hand.
 """
 import csv
 import os
@@ -140,7 +140,7 @@ def is_team_written(source):
 def load_prompts(settings, csv_path=DEFAULT_PROMPTS, meta_path=DEFAULT_PROMPTS_META):
     """Return (prompts, meta). Checks the CSV still matches the hash recorded when it was built."""
     if not os.path.exists(csv_path) or not os.path.exists(meta_path):
-        raise ConfigError(f"Prompt file missing. Build it first: python aie/run.py prompts --xlsx <downloaded sheet>.xlsx")
+        raise ConfigError(f"Prompt file missing. Build it first: python scripts/aie_run.py prompts --xlsx <downloaded sheet>.xlsx")
     meta = read_json(meta_path)
     if sha256_file(csv_path) != meta.get("prompts_csv_sha256"):
         raise ConfigError(f"{csv_path} changed after it was built. Rebuild it from the sheet; never edit it by hand.")

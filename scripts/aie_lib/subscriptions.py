@@ -78,7 +78,7 @@ CHATGPT_ERRORS = {
     "subscription_sharing_usage_unavailable": "ChatGPT plan usage is temporarily unavailable.",
     "subscription_sharing_unsupported_capability": "This request used a capability the ChatGPT plan route does not support.",
     "subscription_sharing_route_not_supported": "This route is not supported for ChatGPT plan usage.",
-    "subscription_sharing_invalid_user": "ChatGPT did not accept this sign-in. Sign in again: python aie/run.py connect chatgpt",
+    "subscription_sharing_invalid_user": "ChatGPT did not accept this sign-in. Sign in again: python scripts/aie_run.py connect chatgpt",
     "chatpass_v2_scope_not_authorized": "Plan usage was not authorized for this sign-in. Sign in again and approve plan usage.",
     "chatpass_v2_invalid_authorization_context": "Plan usage was not authorized for this sign-in. Sign in again and approve plan usage.",
     "subscription_sharing_user_unavailable": "ChatGPT plan usage is temporarily unavailable for this user.",
@@ -130,7 +130,7 @@ def chatgpt_status():
     except Exception as e:
         return False, f"Stored ChatGPT sign-in could not be read ({type(e).__name__}); sign in again."
     if not a:
-        return False, "Not signed in to ChatGPT. Run: python aie/run.py connect chatgpt"
+        return False, "Not signed in to ChatGPT. Run: python scripts/aie_run.py connect chatgpt"
     if PLAN_SCOPE not in (a.get("scope") or ""):
         return False, "Signed in, but plan usage was not granted. Run connect chatgpt again and approve plan usage."
     return True, f"Signed in to ChatGPT as {a.get('email') or 'your account'} (plan usage granted)"
@@ -253,7 +253,7 @@ def _access_token():
         if r.status_code != 200:
             code = _oauth_error(r)
             if code in REFRESH_DEAD:
-                raise ProviderError("auth", "Your ChatGPT sign-in expired or was revoked. Sign in again: python aie/run.py connect chatgpt")
+                raise ProviderError("auth", "Your ChatGPT sign-in expired or was revoked. Sign in again: python scripts/aie_run.py connect chatgpt")
             raise ProviderError("auth", f"Could not refresh the ChatGPT sign-in (HTTP {r.status_code} {code}).")
         t = r.json()
         a.update(access_token=t["access_token"], refresh_token=t.get("refresh_token") or a["refresh_token"],

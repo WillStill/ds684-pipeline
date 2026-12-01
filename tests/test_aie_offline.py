@@ -1,6 +1,6 @@
 """Offline tests: no network, no API keys, no cost.  Run from the repository root:
 
-    python -m unittest discover -s aie/tests -v
+    python -m unittest discover -s tests -v
 """
 import copy
 import json
@@ -12,12 +12,12 @@ import types
 import unittest
 from unittest import mock
 
-AIE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, AIE)
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "scripts"))
 
 from aie_lib import human, judge, prompts, providers, runner, stats, util  # noqa: E402
 
-SETTINGS = util.load_settings(os.path.join(AIE, "settings.json"))
+SETTINGS = util.load_settings(os.path.join(REPO, "aie", "settings.json"))
 
 
 def mock_settings(**over):

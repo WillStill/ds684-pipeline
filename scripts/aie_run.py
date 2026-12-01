@@ -1,12 +1,12 @@
 """AIE pipeline command line. Run every command from the repository root, for example:
 
-    python aie/run.py prompts --xlsx "C:/path/to/AIE sheet.xlsx"
-    python aie/run.py check
-    python aie/run.py run --run-dir aie/runs/test_mock --mock --limit 5
-    python aie/run.py judge --run-dir aie/runs/test_mock --mock
-    python aie/run.py stats --run-dir aie/runs/test_mock
+    python scripts/aie_run.py prompts --xlsx "C:/path/to/AIE sheet.xlsx"
+    python scripts/aie_run.py check
+    python scripts/aie_run.py run --run-dir aie/runs/test_mock --mock --limit 5
+    python scripts/aie_run.py judge --run-dir aie/runs/test_mock --mock
+    python scripts/aie_run.py stats --run-dir aie/runs/test_mock
 
-See aie/README_AIE.md for the full order of steps.
+See README_AIE.md for the full order of steps.
 """
 import argparse
 import json

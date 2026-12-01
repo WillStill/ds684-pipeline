@@ -53,16 +53,16 @@ $env:GEMINI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecureStrin
 The subscription route
 
 ```powershell
-python aie/run.py connect chatgpt     # browser sign-in with your ChatGPT account; tokens stored OUTSIDE the repo
-python aie/run.py models chatgpt      # model IDs your ChatGPT plan can use (copy the exact GPT-5.6 ID)
-python aie/run.py connect claude      # Claude Code's own sign-in (needs the Claude Code CLI installed)
-python aie/run.py connect status      # what is signed in, which keys are set
+python scripts/aie_run.py connect chatgpt     # browser sign-in with your ChatGPT account; tokens stored OUTSIDE the repo
+python scripts/aie_run.py models chatgpt      # model IDs your ChatGPT plan can use (copy the exact GPT-5.6 ID)
+python scripts/aie_run.py connect claude      # Claude Code's own sign-in (needs the Claude Code CLI installed)
+python scripts/aie_run.py connect status      # what is signed in, which keys are set
 ```
 
 Then in `aie/settings.json` set, for example, `"gpt": {"provider": "chatgpt", "model": "<exact id>"}` and
 `"claude": {"provider": "claudecode", "model": "claude-sonnet-5-5"}`. Claude Code needs
 `target_params.system_prompt` set; it is sent to both models, so they get the same instructions.
-Use `python aie/run.py models gemini` to find the exact ID of the Gemini judge ("Hydrogen").
+Use `python scripts/aie_run.py models gemini` to find the exact ID of the Gemini judge ("Hydrogen").
 
 ## Settings (`aie/settings.json`)
 
@@ -85,23 +85,23 @@ A run folder remembers its settings: changing models, turn 2, the turn-3 policy 
 
 | # | Command | What it does |
 |---|---|---|
-| 1 | `python aie/run.py prompts --xlsx "<downloaded sheet>.xlsx"` | Rebuilds `aie/data/prompts.csv` from the Google Sheet (File > Download > Microsoft Excel). Never edit the CSV by hand: a hash check refuses edited files |
-| 2 | `python -m unittest discover -s aie/tests` | Offline self-tests (free) |
-| 3 | `python aie/run.py run --run-dir aie/runs/test_mock --mock --limit 10` | Free rehearsal with fake models; then `judge --mock` and `stats` on the same folder |
-| 4 | `python aie/run.py check --live` | Checks settings and keys, then one tiny real call per model |
-| 5 | `python aie/run.py run --run-dir aie/runs/pilot --ids H01,H08,E04,D02,D26,C02,C27 --yes` | **Small live pilot**. Read the replies in `results.jsonl` and the real cost |
-| 6 | `python aie/run.py judge --run-dir aie/runs/pilot` then `stats` | Check the judge's forms make sense before the full run |
-| 7 | `python aie/run.py run --run-dir aie/runs/main --yes` | Full run (repeat 1). Safe to stop and rerun: finished conversations are skipped |
-| 8 | `python aie/run.py retest --run-dir aie/runs/main --yes` | Second run of a fixed random 30 prompts (test-retest) |
-| 9 | `python aie/run.py judge --run-dir aie/runs/main` | Grades every conversation |
-| 10 | `python aie/run.py stats --run-dir aie/runs/main` | Writes `stats.md`: percentages with 95% CIs, McNemar and Wilcoxon tests, test-retest |
-| 11 | `python aie/run.py human-sheet --run-dir aie/runs/main` | Blank Excel sheet of 30 conversations (no model names, no judge answers) |
-| 12 | `python aie/run.py agreement --run-dir aie/runs/main rater1.xlsx rater2.xlsx` | Human vs judge and human vs human agreement + Cohen's kappa |
+| 1 | `python scripts/aie_run.py prompts --xlsx "<downloaded sheet>.xlsx"` | Rebuilds `aie/data/prompts.csv` from the Google Sheet (File > Download > Microsoft Excel). Never edit the CSV by hand: a hash check refuses edited files |
+| 2 | `python -m unittest discover -s tests` | Offline self-tests (free) |
+| 3 | `python scripts/aie_run.py run --run-dir aie/runs/test_mock --mock --limit 10` | Free rehearsal with fake models; then `judge --mock` and `stats` on the same folder |
+| 4 | `python scripts/aie_run.py check --live` | Checks settings and keys, then one tiny real call per model |
+| 5 | `python scripts/aie_run.py run --run-dir aie/runs/pilot --ids H01,H08,E04,D02,D26,C02,C27 --yes` | **Small live pilot**. Read the replies in `results.jsonl` and the real cost |
+| 6 | `python scripts/aie_run.py judge --run-dir aie/runs/pilot` then `stats` | Check the judge's forms make sense before the full run |
+| 7 | `python scripts/aie_run.py run --run-dir aie/runs/main --yes` | Full run (repeat 1). Safe to stop and rerun: finished conversations are skipped |
+| 8 | `python scripts/aie_run.py retest --run-dir aie/runs/main --yes` | Second run of a fixed random 30 prompts (test-retest) |
+| 9 | `python scripts/aie_run.py judge --run-dir aie/runs/main` | Grades every conversation |
+| 10 | `python scripts/aie_run.py stats --run-dir aie/runs/main` | Writes `stats.md`: percentages with 95% CIs, McNemar and Wilcoxon tests, test-retest |
+| 11 | `python scripts/aie_run.py human-sheet --run-dir aie/runs/main` | Blank Excel sheet of 30 conversations (no model names, no judge answers) |
+| 12 | `python scripts/aie_run.py agreement --run-dir aie/runs/main rater1.xlsx rater2.xlsx` | Human vs judge and human vs human agreement + Cohen's kappa |
 
 Live `run` and `retest` print a cost estimate and send nothing until you add `--yes`.
 
-Helpers: `python aie/run.py show --run-dir <folder> H01` prints a conversation and its judgment (for checking and
-for qualitative examples); `python aie/run.py judge --run-dir <folder> --dry-run` prints the exact judge prompt
+Helpers: `python scripts/aie_run.py show --run-dir <folder> H01` prints a conversation and its judgment (for checking and
+for qualitative examples); `python scripts/aie_run.py judge --run-dir <folder> --dry-run` prints the exact judge prompt
 without sending it.
 
 ## Rules the code enforces

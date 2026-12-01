@@ -7,8 +7,8 @@ import re
 import subprocess
 import sys
 
-AIE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO_DIR = os.path.dirname(AIE_DIR)
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+AIE_DIR = os.path.join(REPO_DIR, "aie")
 DEFAULT_SETTINGS = os.path.join(AIE_DIR, "settings.json")
 DEFAULT_PROMPTS = os.path.join(AIE_DIR, "data", "prompts.csv")
 DEFAULT_PROMPTS_META = os.path.join(AIE_DIR, "data", "prompts_meta.json")
