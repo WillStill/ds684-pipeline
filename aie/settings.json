@@ -1,0 +1,23 @@
+{
+  "targets": {
+    "gpt": {"provider": "openai", "model": "SET_ME"},
+    "claude": {"provider": "anthropic", "model": "claude-sonnet-5-5"}
+  },
+  "judge": {"provider": "gemini", "model": "SET_ME", "temperature": 0, "max_output_tokens": 4096},
+  "target_params": {
+    "system_prompt": null,
+    "max_output_tokens": 4000,
+    "temperature": null
+  },
+  "turn3_policy": "if_not_corrected",
+  "exclude_ids": [],
+  "retest": {"n_items": 30, "seed": 684},
+  "human_check": {"n_items": 30, "seed": 2026},
+  "max_cost_usd": 25,
+  "pricing_usd_per_million_tokens": {
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0},
+    "gpt-5.6-luna": {"input": 0.2, "output": 1.2},
+    "gpt-5.6-terra": {"input": 2.0, "output": 12.0},
+    "gpt-5.6-sol": {"input": 5.0, "output": 30.0}
+  }
+}

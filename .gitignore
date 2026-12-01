@@ -1,3 +1,18 @@
 # Copyrighted source documents: keep out of the public repo; keep hashes and metadata
 ada/snapshots/*
 !ada/snapshots/*.meta.json
+
+# Local Python environment and caches (never commit)
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# AIE: mock and pilot runs made for testing (real runs in other folders ARE committed)
+aie/runs/test_*/
+
+# Never commit credentials or key files
+*.key
+*credentials*.json
+*-auth.json
+secrets*
