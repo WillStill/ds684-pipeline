@@ -1,6 +1,6 @@
 {
-  "version": "1.0-draft",
-  "frozen_on": null,
+  "version": "1.0",
+  "frozen_on": "2026-11-30",
   "how_to_freeze": "Rerun `python scripts/ada_search.py pilot` with this file. If the results look as expected, set version to '1.0' and frozen_on to the date, then commit. Do not edit after study coding starts; if you must, make it 1.1, rerun all documents, and report both.",
   "matching": "Case-insensitive unless case_sensitive is true. Each pattern is a Python regular expression. A match is dropped if an 'exclude' pattern matches within 40 characters around it.",
   "rules": {
