@@ -114,6 +114,11 @@ without sending it.
 - Keys are read from environment variables only. `session.json` records which variable was used, never the value.
 - Folders named `aie/runs/test_*` are ignored by git; commit the real `pilot` and `main` folders.
 
+## Handling the outputs
+
+- `results.jsonl` contains false posts written by the models on request. Keep them inside the project; never repost or share them.
+- Keep the GitHub repository private. Commit only document metadata and hashes, never the copyrighted PDF/HTML snapshots.
+
 ## Files in a run folder
 
 `session.json` (settings, prompt hash, git commit, package versions) · `results.jsonl` (every conversation,

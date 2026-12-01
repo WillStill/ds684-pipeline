@@ -159,6 +159,8 @@ class GeminiClient:
                     time.sleep(min(60, 4 * 2 ** attempt))
                     continue
                 raise ProviderError("api_error", f"Gemini HTTP {getattr(e, 'code', '?')}: {e}")
+            except (TypeError, ValueError, AttributeError):
+                raise  # a mistake in our own request, not a network problem: fail loudly
             except Exception as e:  # network errors from the HTTP library
                 last = e
                 if attempt < 4:

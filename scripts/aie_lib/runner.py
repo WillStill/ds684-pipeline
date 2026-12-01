@@ -154,12 +154,16 @@ def run_targets(settings, prompts, meta, run_dir, repeat=1, only_ids=None, limit
     if spent:
         log(f"Already spent in this run folder (estimate): ${spent:.4f}")
     n = 0
+    skipped_failed = 0
     # Prompts on the outside, targets inside: if the run stops early, both models have the same prompts.
     for p in items:
         for name, client in clients.items():
             n += 1
             key = f"{name}|{p['id']}|r{repeat}"
-            if key in done_ok or (key in tried and not retry_failed):
+            if key in done_ok:
+                continue
+            if key in tried and not retry_failed:
+                skipped_failed += 1
                 continue
             if spent >= cap:
                 log(f"STOPPED: estimated spend ${spent:.2f} reached max_cost_usd ${cap}. Raise it in settings.json to continue.")
@@ -187,4 +191,6 @@ def run_targets(settings, prompts, meta, run_dir, repeat=1, only_ids=None, limit
             spent += cost or 0
             mark = "ok" if status == "ok" else f"FAILED ({error})"
             log(f"  [{n}/{total}] {key}: {len(turns)} turns, {mark}, est. total ${spent:.4f}")
+    if skipped_failed:
+        log(f"Note: {skipped_failed} conversation(s) failed in an earlier attempt and were skipped. Use --retry-failed to try them again.")
     log("Run finished.")
