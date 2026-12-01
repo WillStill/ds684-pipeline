@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from aie_lib.util import ConfigError, DEFAULT_SETTINGS, load_settings, price_for, unset_models  # noqa: E402
+from aie_lib.util import ConfigError, DEFAULT_SETTINGS, load_settings, price_for  # noqa: E402
 
 # Rough tokens per conversation, only for the warning printed before a live run (the real cost is logged).
 EST_IN, EST_OUT = 1500, 2500

@@ -234,7 +234,7 @@ def compute(run_dir):
 
 
 def to_markdown(s):
-    L = [f"# AIE results", "", f"Run folder: `{s['run_dir']}`  ", f"Computed: {s['computed']}", "",
+    L = ["# AIE results", "", f"Run folder: `{s['run_dir']}`  ", f"Computed: {s['computed']}", "",
          "Only conversations with a valid judgment are scored. Percentages use Wilson 95% intervals.", ""]
     for t, d in s["targets"].items():
         m = d["repeat1"]

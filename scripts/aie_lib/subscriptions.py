@@ -96,7 +96,7 @@ def _jwt_claims(token):
     try:
         part = token.split(".")[1]
         return json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
-    except Exception:
+    except (IndexError, ValueError, UnicodeDecodeError):
         return {}
 
 
@@ -127,7 +127,7 @@ def chatgpt_status():
     """(signed_in, message) from the stored record only; no network."""
     try:
         a = _load_auth()
-    except Exception as e:
+    except (OSError, ValueError, KeyError) as e:
         return False, f"Stored ChatGPT sign-in could not be read ({type(e).__name__}); sign in again."
     if not a:
         return False, "Not signed in to ChatGPT. Run: python scripts/aie_run.py connect chatgpt"
@@ -290,7 +290,7 @@ class ChatGPTPlanClient:
     """Multi-turn: the whole conversation is sent as `input` every turn (stateless, store=False).
     Temperature and token limits are not sent (the plan route does not accept them)."""
     provider = "chatgpt"
-    RETRY_CODES = {429, 500, 502, 503, 504}
+    RETRY_CODES = frozenset({429, 500, 502, 503, 504})
 
     def __init__(self, model):
         self.model = model
@@ -411,10 +411,10 @@ def claude_status():
                        "then run: claude auth login"), {}
     env, _ = _clean_env()
     try:
-        r = subprocess.run([exe, "auth", "status", "--json"], capture_output=True, text=True, timeout=60, env=env)
+        r = subprocess.run([exe, "auth", "status", "--json"], capture_output=True, text=True, timeout=60, env=env, check=False)
         info = json.loads(r.stdout or "{}")
-        info["version"] = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=30, env=env).stdout.strip()
-    except Exception as e:
+        info["version"] = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=30, env=env, check=False).stdout.strip()
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
         return False, f"Could not run `claude auth status` ({type(e).__name__}).", {}
     if not info.get("loggedIn"):
         return False, "Claude Code is not logged in. Run: claude auth login", info
@@ -470,7 +470,7 @@ class ClaudeCodeClient:
             cmd += ["--model", self.model]
         try:
             r = subprocess.run(cmd, input=messages[-1]["content"], capture_output=True, text=True, encoding="utf-8",
-                               timeout=self.timeout_s, cwd=self._session[1], env=env)
+                               timeout=self.timeout_s, cwd=self._session[1], env=env, check=False)
         except subprocess.TimeoutExpired:
             self._end_session()
             raise ProviderError("api_error", f"Claude Code did not answer within {self.timeout_s} s.")
