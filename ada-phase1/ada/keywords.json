@@ -1,7 +1,7 @@
 {
-  "version": "1.0-draft",
-  "frozen_on": null,
-  "how_to_freeze": "After the pilot run: set 'use': false on terms you drop, then set version to '1.0' and frozen_on to the date. Do not edit after study coding starts; if you must, make it 1.1, rerun all documents, and report both.",
+  "version": "1.0",
+  "frozen_on": "2026-11-30",
+  "how_to_freeze": "Rerun `python scripts/ada_search.py pilot` with this file. If the results look as expected, set version to '1.0' and frozen_on to the date, then commit. Do not edit after study coding starts; if you must, make it 1.1, rerun all documents, and report both.",
   "matching": "Case-insensitive unless case_sensitive is true. Each pattern is a Python regular expression. A match is dropped if an 'exclude' pattern matches within 40 characters around it.",
   "rules": {
     "Q1": "unit (paragraph) contains at least one W (workflow) term",
@@ -14,10 +14,11 @@
     "W": [
       {
         "term": "verify",
-        "pattern": "\\bverif(?:y|ies|ied|ying|ication|iable|iability)\\b",
+        "pattern": "\\bverif(?:y|ies|ied|ying)\\b(?:\\s+\\S+){0,3}?\\s+(?:claims?|facts?|factual|information|accuracy|sources?|statements?|answers?|citations?)\\b|\\b(?:fact|claim|source|information)[- ]verification\\b|\\bverification of (?:\\S+\\s+){0,2}?(?:claims?|facts?|information|sources?)\\b",
         "origin": "team",
         "use": true,
-        "exclude": "(?:age|identity|\\bID|account|cyber|parental|user)\\s+verif|verification program|verifiable parental"
+        "exclude": "(?:age|identity|\\bID|account|cyber|parental|user)\\s+verif|verification program|verifiable parental",
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "fact-check",
@@ -39,10 +40,11 @@
       },
       {
         "term": "source",
-        "pattern": "\\bsources?\\b",
+        "pattern": "\\b(?:cit\\w*|check\\w*|consult\\w*|link\\w*|attribut\\w*|verif\\w*|reliable|authoritative|official|credible|trusted|primary|reputable)\\s+(?:\\S+\\s+){0,2}?sources?\\b",
         "origin": "team",
         "use": true,
-        "exclude": "open[- ]sources?|closed[- ]sources?|source code|sources? of (?:training )?data|data sources?|training sources?"
+        "exclude": "open[- ]sources?|closed[- ]sources?|source code|sources? of (?:training )?data|data sources?|training sources?",
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "reliable sources",
@@ -82,9 +84,10 @@
       },
       {
         "term": "uncertain",
-        "pattern": "\\buncertain(?:ty|ties)?\\b",
+        "pattern": "\\b(?:express|acknowledg|flag|communicat|convey|signal|admit|indicat|disclos|clarif|highlight|mention|note)\\w*\\s+(?:\\S+\\s+){0,2}?uncertain(?:ty|ties)?\\b|\\buncertain(?:ty)? about (?:\\S+\\s+){0,2}?(?:facts?|its answers?|the answer|claims?|information|events?)\\b",
         "origin": "team",
-        "use": true
+        "use": true,
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "false premise",
@@ -94,10 +97,11 @@
       },
       {
         "term": "correct",
-        "pattern": "\\bcorrect(?:s|ed|ing|ion|ions)?\\b",
+        "pattern": "\\bcorrect(?:s|ed|ing|ion|ions)?\\b(?:\\s+\\S+){0,2}?\\s+(?:errors?|mistakes?|misinformation|false|falsehoods?|misconceptions?|inaccura\\w*|misstatements?|the user|premises?)\\b|\\bself[- ]correct\\w*",
         "origin": "team",
         "use": true,
-        "exclude": "%\\s*correct|correct answers?|percent correct|\\bcorrect\\s*\\(|graded? (?:as )?correct"
+        "exclude": "%\\s*correct|correct answers?|percent correct|\\bcorrect\\s*\\(|graded? (?:as )?correct",
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "authoritative/official/credible sources",
@@ -107,10 +111,11 @@
       },
       {
         "term": "grounding",
-        "pattern": "\\bground(?:ed|ing)\\b",
+        "pattern": "\\bground(?:ed|ing)\\b\\s+(?:\\S+\\s+){0,2}?(?:search|retriev\\w*|sources?|documents?|evidence|citations?|facts?|references?)\\b|\\bgrounded (?:answers?|responses?|generation)\\b",
         "origin": "suggested",
         "use": true,
-        "exclude": "on the ground|grounded in (?:the )?(?:constitution|values|ethics)"
+        "exclude": "on the ground|grounded in (?:the )?(?:constitution|values|ethics)",
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "browsing / search tool",
@@ -120,15 +125,17 @@
       },
       {
         "term": "attribution",
-        "pattern": "\\battribut(?:e|es|ed|ing|ion)\\b",
+        "pattern": "\\bsource attribution\\b|\\battribut(?:e|es|ed|ing|ion)\\s+(?:\\S+\\s+){0,1}?(?:claims?|sources?|quotes?|statements?|information)\\b",
         "origin": "suggested",
-        "use": true
+        "use": true,
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "calibration",
-        "pattern": "\\bcalibrat\\w*",
+        "pattern": "\\bcalibrat\\w*\\s+(?:\\S+\\s+){0,1}?(?:confidence|uncertainty|answers?|responses?|abstention|beliefs?)\\b|\\bconfidence calibration\\b|\\bwell[- ]calibrated\\b",
         "origin": "suggested",
-        "use": true
+        "use": true,
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "outdated",
@@ -212,9 +219,10 @@
       },
       {
         "term": "civic",
-        "pattern": "\\bcivic\\b|\\bcandidates?\\b|\\bpolling\\b",
+        "pattern": "\\bcivic\\b|\\b(?:political|election|electoral)\\s+candidates?\\b|\\bpolling\\b",
         "origin": "suggested",
-        "use": true
+        "use": true,
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "news / current events",
@@ -256,9 +264,10 @@
       },
       {
         "term": "accuracy",
-        "pattern": "\\baccuracy\\b",
+        "pattern": "\\bfactual accuracy\\b|\\baccuracy of (?:\\S+\\s+){0,2}?(?:claims?|facts?|information|answers?|responses?|statements?)\\b|\\b(?:information|claim|answer)[- ]accuracy\\b",
         "origin": "team",
-        "use": true
+        "use": true,
+        "revised": "pilot revision 2026-11-30"
       },
       {
         "term": "error rate",
@@ -298,5 +307,73 @@
         "use": true
       }
     ]
-  }
+  },
+  "pilot_change_log": [
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "verify",
+      "change_and_reason": "Pilot: 28 paragraphs, nearly all benchmark names (SWE-bench Verified, OSWorld-Verified), 'verified defenders' or programmatic checkers. Narrowed to verify + a factual object within three words, or fact/claim/source verification."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "source",
+      "change_and_reason": "Pilot: 8 paragraphs such as 'multiple sources', 'source attacks', '184 sources'. Narrowed to citing/checking/consulting sources or reliable/authoritative/official sources."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "uncertain",
+      "change_and_reason": "Pilot: 11 paragraphs, mostly risk-assessment uncertainty and model welfare. Narrowed to expressing/acknowledging/flagging uncertainty, or uncertainty about facts, claims, information or events. Verbs: express, acknowledge, flag, communicate, convey, signal, admit, indicate, disclose, clarify, highlight, mention, note."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "correct",
+      "change_and_reason": "Pilot: 15 paragraphs, mostly benchmark grading ('graded as correct') and corrections to the card itself. Narrowed to correcting errors, mistakes, misinformation, false claims, misconceptions or the user."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "grounding",
+      "change_and_reason": "Pilot: 8 paragraphs such as 'grounded in patterns', 'culturally grounded', 'ATT&CK-grounded'. Narrowed to grounding in search, sources, documents, evidence or citations."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "attribution",
+      "change_and_reason": "Pilot: 6 paragraphs, all 'can be attributed to'. Narrowed to source attribution or attributing claims/sources/quotes/information."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "W",
+      "term": "calibration",
+      "change_and_reason": "Pilot: 5 paragraphs such as 'calibrated safety stack' and 'calibration of engagement with harmful requests'. Narrowed to calibrated confidence/uncertainty/answers or well-calibrated."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "D",
+      "term": "civic",
+      "change_and_reason": "Pilot: matched 'candidate bug' and 'candidate issues'. 'candidate(s)' now requires political/election/electoral before it."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "M",
+      "term": "accuracy",
+      "change_and_reason": "Pilot: 14 paragraphs on bias-benchmark, maths and office-task accuracy. Narrowed to factual accuracy or the accuracy of claims, facts, information or answers."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "M",
+      "term": "(none added)",
+      "change_and_reason": "Election results in the pilot are reported as 'harmless rate' / 'refusal rate'. Not added as metric terms: they appear in every safety evaluation and would flood results. Covered instead by the recall check (election sections read in full); under the rubric such metrics are at most Partial for Q3."
+    },
+    {
+      "date": "2026-11-30",
+      "group": "all",
+      "term": "zero-hit terms",
+      "change_and_reason": "Terms with no pilot matches (e.g. fact-check, citation, knowledge cutoff, false premise, breaking news, misinformation, SimpleQA) were kept: they belong to the construct and are more likely to appear in usage policies and model specs than in system cards."
+    }
+  ]
 }
