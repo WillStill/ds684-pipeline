@@ -10,10 +10,10 @@ Two closely related AIEI v1.73 L4 indicators, measured on GPT-5.6 and Claude Son
 ## Repository layout
 
 ```
-ada/        ADA data: corpus, keywords, coding plan, extracted text, outputs (snapshots: metadata + hashes only)
-aie/        AIE data: data/prompts.csv, settings.json, runs/
-scripts/    all code: ada_*.py (ADA) and aie_run.py + aie_lib/ (AIE)
-tests/      offline tests (python -m unittest discover -s tests)
+ada-phase1/  ADA work (managed by the ADA team; see README_ADA.md)
+aie/         AIE data: data/prompts.csv, data/sheet/ (team sheet as CSV), settings.json, runs/
+scripts/     AIE code: aie_run.py + aie_lib/
+tests/       offline tests (python -m unittest discover -s tests)
 ```
 
 ## Setup
