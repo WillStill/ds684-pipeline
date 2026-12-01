@@ -10,3 +10,9 @@ __pycache__/
 
 # AIE: mock and pilot runs made for testing (real runs in other folders ARE committed)
 aie/runs/test_*/
+
+# Never commit credentials or key files
+*.key
+*credentials*.json
+*-auth.json
+secrets*
