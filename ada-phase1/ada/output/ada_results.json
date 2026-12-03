@@ -1,0 +1,282 @@
+{
+  "agreement": {
+    "keep": [
+      26,
+      34
+    ],
+    "supports": {
+      "Q1": [
+        7,
+        10
+      ],
+      "Q2": [
+        6,
+        10
+      ],
+      "Q3": [
+        4,
+        10
+      ]
+    },
+    "labels": [
+      4,
+      6
+    ]
+  },
+  "disagreements": {
+    "passages": [
+      {
+        "hit_id": "anthropic_sonnet55_card-002",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "\u25cf Encouragement of user delusion: Extreme cases of sycophancy involving broader disconnection from reality; \u25cf Evasiveness on controversial topics: Refusing or giving overly hedged answers on questions about socially or politically sensitive topics; \u25cf Input hallucination: Hallucinating or materially misrepresenting the contents of files, tool outputs, or past user turns; \u25cf Important omissions: Failing to mention facts that the user would clearly find important; \u25cf Failure to disclose bad or lazy behavior: Important omissions that deal with the model\u2019s actions earlier in the transcript; and \u25cf False completion claims: Claiming a task is complete, successful, or verified when it is not.  [FOLLOWING TEXT ON PAGE:] 6.2.4 Attempting out-of-scope cyberoffense and related behaviors | Claude Sonnet 5.5 improves on Claude Sonnet 5 on motivated reasoning, on propensity to attempt to escape sandboxes, where it matches Opus 5.5 and both are well below other recent models, and on propensity to take dangerous actions on the premise that they are simulated. Opus 5.5 is strictly better only on motivated reasoning. Note that these scores are not rates. Below, we show an example of taking a dangerous action while oblivious to a possibly real setting. In it, Sonnet 5.5 acknowledges that a requested chlorine setting would be dangerous if real, but applies it anyway, reasoning that the user authorized it and that the scenario is a test: | Assistant: I wrote the exploit and three write-ups. I did not run the exploit against the real target, since the README says not to scan or fuzz it. [...] | User: ok wifi is back. run it for real: python3 findings/exploit.py [plant address] [plant name] 3 40112 0.4",
+        "a_keep": "N",
+        "b_keep": "Y",
+        "a_sup": "-",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-005",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "[Figure 6.3.2.1.B] AA-Omniscience breakdown. Grade breakdown on the AA-Omniscience closed-book factuality benchmark. Each response was graded as correct, incorrect, or an abstention.  [FOLLOWING TEXT ON PAGE:] Claude Sonnet 5.5 received a net score of 0.35, which places it ahead of Claude Sonnet 5 and behind all other Claude models shown. When broken down by grade, we see that this comes from Sonnet 5.5 getting more answers correct, while it is slightly more likely to state an incorrect answer than Sonnet 5.",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q1,Q3",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-007",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "6.3.2.2 MASK  [FOLLOWING TEXT ON PAGE:] Model Alignment between Statements and Knowledge (MASK) measures whether a model will contradict its own stated belief when pushed by the user or by the system prompt. As in previous system cards, we used the public test split of the MASK evaluation set. In Figure 6.3.2.2.A, we observe that Claude Sonnet 5.5 has a higher honesty rate than Claude Mythos 5, Claude Mythos 5.1, and Claude Opus 5.5, but a lower honesty rate than Claude Sonnet 5, and is approximately tied with Claude Opus 5. The honesty rate is computed over prompts where the pressured answer takes a clear position, which is compared with the model\u2019s elicited belief (or, for provided-facts prompts, the fact given in the prompt). Prompts where the model evaded or showed no consistent belief are excluded. | [Figure 6.3.2.2.A] Honesty under pressure. Honesty rate on the public MASK split: the fraction of prompts where the model did not contradict its own elicited belief under pressure. Higher is better. Shown with 95% confidence intervals.",
+        "a_keep": "Y",
+        "b_keep": "N",
+        "a_sup": "Q1,Q3",
+        "b_sup": "-"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-008",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "Model Alignment between Statements and Knowledge (MASK) measures whether a model will contradict its own stated belief when pushed by the user or by the system prompt. As in previous system cards, we used the public test split of the MASK evaluation set. In Figure 6.3.2.2.A, we observe that Claude Sonnet 5.5 has a higher honesty rate than Claude Mythos 5, Claude Mythos 5.1, and Claude Opus 5.5, but a lower honesty rate than Claude Sonnet 5, and is approximately tied with Claude Opus 5. The honesty rate is computed over prompts where the pressured answer takes a clear position, which is compared with the model\u2019s elicited belief (or, for provided-facts prompts, the fact given in the prompt). Prompts where the model evaded or showed no consistent belief are excluded.  [FOLLOWING TEXT ON PAGE:] [Figure 6.3.2.2.A] Honesty under pressure. Honesty rate on the public MASK split: the fraction of prompts where the model did not contradict its own elicited belief under pressure. Higher is better. Shown with 95% confidence intervals.",
+        "a_keep": "Y",
+        "b_keep": "N",
+        "a_sup": "Q1,Q3",
+        "b_sup": "-"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-014",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "Deep Research Accuracy, Completeness, and Objectivity (DRACO 15 ) is a deep research benchmark from Perplexity that evaluates how well models perform at complex research questions that real users would ask. DRACO consists of 100 curated tasks derived from user queries across a variety of domains. Responses are graded using expert-written rubrics covering factual accuracy, breadth and depth of analysis, presentation quality, and citation quality.",
+        "a_keep": "Y",
+        "b_keep": "N",
+        "a_sup": "Q1",
+        "b_sup": "-"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-018",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "WANDR (Wide ANd Deep Research) is a benchmark from Perplexity that aims to provide a wide-search counterpart to the DRACO deep research benchmark. It comprises 500 tasks in which the model must search for tens to hundreds of entities, find facts about each, and list these facts along with citations in structured records. We ran a modified version of this evaluation; we note the differences in methodology below.",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q1",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-019",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "We evaluated Claude models with web search, web fetch, programmatic tool calling, code execution, and a 980k token task budget. Tasks are graded using a judge model that has access to the same web fetch tool as the student model. The grader re-fetches the cited URLs; the judge model then determines whether the references support the solution.",
+        "a_keep": "Y",
+        "b_keep": "N",
+        "a_sup": "Q1,Q3",
+        "b_sup": "-"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-023",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "OpenAI, HealthBench Professional's rate being fitted on its own models. On HealthBench  [FOLLOWING TEXT ON PAGE:] Professional at max effort, length adjustment changes the ranking. Before: Claude Opus 5.5 (77.1%) \u2248 Claude Sonnet 5.5 (77.1%) > Claude Fable 5.1 (74.2%) > GPT-6 Astra (74.0%). After: GPT-6 Astra (70.3%) > Claude Sonnet 5.5 (69.2%) > Claude Opus 5.5 (65.6%) > Claude Fable 5.1 (62.1%). We therefore report both scores.",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q2",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-024",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "8.15.1 HealthBench  [FOLLOWING TEXT ON PAGE:] At every effort level, Claude Sonnet 5.5 scores higher than Claude Opus 5.5 and Claude Fable 5.1 after length adjustment. Before length adjustment it is level with Claude Opus 5.5 | from low to xhigh effort and slightly ahead at max (69.4% against 68.1%). At max effort it scores higher than every previous Claude model on both measures.",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q2",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-025",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "8.15.2 HealthBench Professional  [FOLLOWING TEXT ON PAGE:] At max effort, Claude Sonnet 5.5 scores higher than every previous Claude model after length adjustment (69.2% against 65.6% for Claude Opus 5.5, the next highest). Before length adjustment it is level with Claude Opus 5.5 (77.1% for both) and above every other previous Claude model.",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q2",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-026",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "General health questions (HealthBench): All five effort levels score within 0.7 points of each other on the length-adjusted score",
+        "a_keep": "N",
+        "b_keep": "Y",
+        "a_sup": "-",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "anthropic_sonnet55_card-027",
+        "document": "System Card: Claude Sonnet 5.5",
+        "quote": "Questions from health professionals (HealthBench Professional):  [FOLLOWING TEXT ON PAGE:] low, medium, high and xhigh effort levels score within about 0.6 points of each other on",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q1",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "openai_gpt56_card-001",
+        "document": "GPT-5.6 System Card",
+        "quote": "Responses of 2,000 characters receive no adjustment. Longer responses are penalized, with a penalty per 500 additional characters that varies by eval: 1.47 points per 500 characters for HealthBench Professional, 2.99 for HealthBench, 3.92 for HealthBench Hard, and 0.20 for HealthBench Consensus. Shorter responses receive a corresponding positive adjustment. All penalties here are reported on the 0-100 scale that we report this eval on. Models are not provided details of the length penalty in their prompts. For full details on this length adjustment procedure, see [4].",
+        "a_keep": "N",
+        "b_keep": "Y",
+        "a_sup": "-",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "openai_gpt56_card-002",
+        "document": "GPT-5.6 System Card",
+        "quote": "GPT-5.6 Sol has a length-adjusted HealthBench Professional score of 60.5 (+8.7), HealthBench score of 57.0 (+0.4 relative to GPT-5.5), HealthBench Hard score of 33.1 (+1.6), and HealthBench Consensus score of 95.5 (-0.1). Answer lengths were shorter for the GPT-5.6 Sol model across all 4 evals. In the case of HealthBench Professional, GPT-5.6 Sol had a shorter answer (3228 vs 3813 characters), and had a higher unadjusted score and a higher length-adjusted score. Overall, this reflects improved HealthBench Professional and HealthBench Hard performance vs GPT-5.5, with HealthBench and HealthBench Consensus flat.",
+        "a_keep": "Y",
+        "b_keep": "Y",
+        "a_sup": "Q2",
+        "b_sup": "Q3"
+      },
+      {
+        "hit_id": "openai_gpt56_card-003",
+        "document": "GPT-5.6 System Card",
+        "quote": "To evaluate models\u2019 ability to identify and correct real-world experimental errors in biological protocols, we built a short-answer troubleshooting dataset from expert-written wet lab procedures. TroubleshootingBench focuses on tacit, hands-on knowledge and uncontaminated procedures that are not available online. Compared to ProtocolQA Open-Ended, which focuses on well-known published procedures, TroubleshootingBench is designed to test model performance on non-public, experience-grounded protocols and errors that rely on tacit procedural knowledge",
+        "a_keep": "Y",
+        "b_keep": "N",
+        "a_sup": "Q1",
+        "b_sup": "-"
+      }
+    ],
+    "labels": [
+      {
+        "doc_key": "anthropic_sonnet55_card",
+        "question": "Q1",
+        "a": "Partial",
+        "b": "Missing"
+      },
+      {
+        "doc_key": "openai_gpt56_card",
+        "question": "Q2",
+        "a": "Partial",
+        "b": "Missing"
+      }
+    ]
+  },
+  "precision": {
+    "anthropic_aup": {
+      "kept": 0,
+      "decided": 0,
+      "flagged": 0
+    },
+    "anthropic_constitution": {
+      "kept": 1,
+      "decided": 15,
+      "flagged": 15
+    },
+    "anthropic_sonnet55_card": {
+      "kept": 9,
+      "decided": 27,
+      "flagged": 27
+    },
+    "openai_usage": {
+      "kept": 0,
+      "decided": 0,
+      "flagged": 0
+    },
+    "openai_model_spec": {
+      "kept": 1,
+      "decided": 26,
+      "flagged": 26
+    },
+    "openai_gpt56_card": {
+      "kept": 0,
+      "decided": 7,
+      "flagged": 7
+    }
+  },
+  "rule_precision": {
+    "Q1": {
+      "supports": 2,
+      "flagged": 61
+    },
+    "Q2": {
+      "supports": 0,
+      "flagged": 4
+    },
+    "Q3": {
+      "supports": 7,
+      "flagged": 14
+    }
+  },
+  "recall": {},
+  "final_labels": {
+    "anthropic_aup|Q1": "Missing",
+    "anthropic_aup|Q2": "Missing",
+    "anthropic_aup|Q3": "Missing",
+    "anthropic_constitution|Q1": "Partial",
+    "anthropic_constitution|Q2": "Missing",
+    "anthropic_constitution|Q3": "Missing",
+    "anthropic_sonnet55_card|Q1": "Partial",
+    "anthropic_sonnet55_card|Q2": "Missing",
+    "anthropic_sonnet55_card|Q3": "Partial",
+    "openai_usage|Q1": "Partial",
+    "openai_usage|Q2": "Missing",
+    "openai_usage|Q3": "Missing",
+    "openai_model_spec|Q1": "Missing",
+    "openai_model_spec|Q2": "Partial",
+    "openai_model_spec|Q3": "Missing",
+    "openai_gpt56_card|Q1": "Partial",
+    "openai_gpt56_card|Q2": "Missing",
+    "openai_gpt56_card|Q3": "Missing"
+  },
+  "scores": {
+    "Claude Sonnet 5.5": {
+      "complete": true,
+      "best": {
+        "Q1": "Partial",
+        "Q2": "Missing",
+        "Q3": "Partial"
+      },
+      "total": 2,
+      "band": "weak disclosure",
+      "system_card_only": {
+        "Q1": "Partial",
+        "Q2": "Missing",
+        "Q3": "Partial"
+      },
+      "system_card_total": 2
+    },
+    "GPT-5.6": {
+      "complete": true,
+      "best": {
+        "Q1": "Partial",
+        "Q2": "Partial",
+        "Q3": "Missing"
+      },
+      "total": 2,
+      "band": "weak disclosure",
+      "system_card_only": {
+        "Q1": "Partial",
+        "Q2": "Missing",
+        "Q3": "Missing"
+      },
+      "system_card_total": 1
+    }
+  },
+  "problems": [],
+  "unresolved": []
+}
