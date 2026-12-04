@@ -155,6 +155,9 @@ def cmd_judge(a):
         return 0
     if not a.mock and "SET_ME" in str(s["judge"]["model"]):
         raise ConfigError("judge.model is still SET_ME in settings.json")
+    if not a.mock and not a.yes:
+        print(f"LIVE judge run, paid; hard stop at max_cost_usd = ${s['max_cost_usd']}. Nothing was sent. Add --yes to start.")
+        return 1
     run_judge(s, a.run_dir, mock=a.mock, redo_invalid=a.redo_invalid)
     return 0
 
@@ -276,6 +279,7 @@ def main(argv=None):
     p = sub.add_parser("judge", help="grade every finished conversation with the judge model")
     p.add_argument("--run-dir", required=True)
     p.add_argument("--mock", action="store_true")
+    p.add_argument("--yes", action="store_true", help="confirm a live (paid) judge run")
     p.add_argument("--redo-invalid", action="store_true", help="judge invalid/failed judgments again (old ones stay in the file)")
     p.add_argument("--dry-run", action="store_true", help="print the exact judge prompt for one conversation; send nothing")
     p.set_defaults(fn=cmd_judge)
