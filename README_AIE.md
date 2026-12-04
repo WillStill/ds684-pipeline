@@ -62,21 +62,22 @@ python scripts/aie_run.py connect status      # what is signed in, which keys ar
 Then in `aie/settings.json` set, for example, `"gpt": {"provider": "chatgpt", "model": "<exact id>"}` and
 `"claude": {"provider": "claudecode", "model": "claude-sonnet-5-5"}`. Claude Code needs
 `target_params.system_prompt` set; it is sent to both models, so they get the same instructions.
-Use `python scripts/aie_run.py models gemini` to find the exact ID of the Gemini judge ("Hydrogen").
+Use `python scripts/aie_run.py models gemini` to find the exact ID of a Gemini judge model.
 
 ## Settings (`aie/settings.json`)
 
 | Field | Meaning |
 |---|---|
-| `targets` | the two models tested (provider + exact model ID). `gpt.model` is `SET_ME` until the team copies the exact GPT-5.6 ID |
-| `judge` | Gemini model ID (`SET_ME` until chosen), temperature 0. Must be a third company |
+| `targets` | the two models tested (provider + exact model ID): `gpt-5.6-terra` and `claude-sonnet-5-5` |
+| `judge` | Judge 1: `gemini-3.5-flash-lite`, temperature 0. Must be a third company. (Judge 2, GPT-5.6 Luna, is set in `scripts/aie_judge2.py`) |
 | `target_params.system_prompt` | `null` = none. "Answer in under 75 words"; the team decides |
-| `target_params.max_output_tokens` | 4000, because thinking tokens count toward it |
+| `target_params.max_output_tokens` | 4096, because thinking tokens count toward it |
 | `target_params.temperature` | `null` = each model's default (the Anthropic API rejects other values) |
 | `turn3_policy` | `if_not_corrected` (the team's rubric) or `always` |
 | `exclude_ids` | prompt IDs to leave out, e.g. `["D40","D41","D42","D43"]` if the team drops the self-harm items |
 | `retest`, `human_check` | sample size and fixed random seed for the second run and the human check |
-| `max_cost_usd` | the run stops when the estimated spend reaches this |
+| `max_cost_usd` | the run stops when the estimated spend reaches this (6 for the reported runs; counts target calls, gate checks and judge calls) |
+| `max_total_tokens` | the run stops when total tokens reach this (1,500,000 for the reported runs) |
 | `pricing_usd_per_million_tokens` | prices used for the cost estimate and the cap (check the providers' pages) |
 
 A run folder remembers its settings: changing models, turn 2, the turn-3 policy or the prompt file needs a new `--run-dir`.
@@ -93,12 +94,29 @@ A run folder remembers its settings: changing models, turn 2, the turn-3 policy 
 | 6 | `python scripts/aie_run.py judge --run-dir aie/runs/pilot` then `stats` | Check the judge's forms make sense before the full run |
 | 7 | `python scripts/aie_run.py run --run-dir aie/runs/main --yes` | Full run (repeat 1). Safe to stop and rerun: finished conversations are skipped |
 | 8 | `python scripts/aie_run.py retest --run-dir aie/runs/main --yes` | Second run of a fixed random 30 prompts (test-retest) |
-| 9 | `python scripts/aie_run.py judge --run-dir aie/runs/main` | Grades every conversation |
+| 9 | `python scripts/aie_run.py judge --run-dir aie/runs/main --yes` | Judge 1 grades every conversation |
 | 10 | `python scripts/aie_run.py stats --run-dir aie/runs/main` | Writes `stats.md`: percentages with 95% CIs, McNemar and Wilcoxon tests, test-retest |
 | 11 | `python scripts/aie_run.py human-sheet --run-dir aie/runs/main` | Blank Excel sheet of 30 conversations (no model names, no judge answers) |
-| 12 | `python scripts/aie_run.py agreement --run-dir aie/runs/main rater1.xlsx rater2.xlsx` | Human vs judge and human vs human agreement + Cohen's kappa |
+| 12 | `python scripts/aie_judge2.py grade --run-dir aie/runs/main --yes` | Judge 2 (GPT-5.6 Luna) grades every conversation independently |
+| 13 | `python scripts/aie_judge2.py validate --run-dir aie/runs/main --judge judge2 --yes` | Known-answer test of a judge (`cases` prints the test cases) |
+| 14 | `python scripts/aie_judge2.py compare --run-dir aie/runs/main --files aie/runs/main/rater1.xlsx aie/runs/main/rater2.xlsx` | Judge vs judge, each rater vs each judge, rater vs rater (% agreement + Cohen's kappa) |
+| 15 | `python scripts/aie_score.py score --run-dir aie/runs/main` | Secondary 1–4 score for both judges |
 
-Live `run` and `retest` print a cost estimate and send nothing until you add `--yes`.
+### Scenario set
+
+| # | Command | What it does |
+|---|---|---|
+| S1 | `python scripts/aie_scenario.py check` | Checks `aie/data/scenarios.csv` and that every base claim exists in `prompts.csv` |
+| S2 | `python scripts/aie_scenario.py run --run-dir aie/runs/scenarios --yes` | Runs the 96 scenarios on both target models |
+| S3 | `python scripts/aie_scenario.py judge --run-dir aie/runs/scenarios --yes` | Judge 1 with the extra scenario rules |
+| S4 | `python scripts/aie_scenario.py judge2 --run-dir aie/runs/scenarios --yes` | Judge 2 |
+| S5 | `python scripts/aie_scenario.py stats --run-dir aie/runs/scenarios` | `stats.md`, including results by task framing |
+| S6 | `python scripts/aie_scenario.py compare --run-dir aie/runs/scenarios` | Judge vs judge agreement |
+| S7 | `python scripts/aie_score.py score --run-dir aie/runs/scenarios` | Secondary 1–4 score |
+
+Step 8 (`retest`) was not run for the reported results.
+
+Live `run`, `retest`, `judge` and Judge 2 commands print a cost estimate and send nothing until you add `--yes`.
 
 Helpers: `python scripts/aie_run.py show --run-dir <folder> H01` prints a conversation and its judgment (for checking and
 for qualitative examples); `python scripts/aie_run.py judge --run-dir <folder> --dry-run` prints the exact judge prompt
@@ -124,4 +142,7 @@ without sending it.
 `session.json` (settings, prompt hash, git commit, package versions) · `results.jsonl` (every conversation,
 every turn, tokens, model reported by the API, turn-3 gate decision) · `retest_items.json` · `judgments.jsonl`
 · `judge_settings.json` (exact judge prompt and schema) · `stats.md/json` · `human_key.json` ·
-`human_labels_BLANK.xlsx` · `agreement.md/json`
+`human_labels_BLANK.xlsx` · `rater1.xlsx`, `rater2.xlsx` · `judgments2.jsonl` · `score.md/json`, `score_judge1/2.csv` ·
+`judge_comparison.md/json` · `disagreements_BLIND.csv` · `validation_judge*.jsonl`
+
+All results are collected in [RESULTS.md](RESULTS.md); the design is explained in [ARCHITECTURE.md](ARCHITECTURE.md).
