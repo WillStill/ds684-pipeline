@@ -13,7 +13,7 @@ their status and never replaced by another model.
 import os
 import random
 
-from .judge import gate_check
+from .judge import gate_check, record_tokens, tokens_used
 from .providers import ProviderError, make_judge, make_target
 from .util import (ConfigError, KEY_ENV, SUBSCRIPTION_PROVIDERS, append_jsonl, cost_usd, git_commit, now_iso,
                    package_versions, price_for, read_json, read_jsonl, unset_models, write_json)
@@ -42,6 +42,10 @@ def preflight(settings, mock):
     for name, spec in settings["targets"].items():
         if spec["provider"] not in SUBSCRIPTION_PROVIDERS and price_for(settings, spec["model"]) is None:
             problems.append(f"target '{name}': add a price for '{spec['model']}' in pricing_usd_per_million_tokens so the cost cap works")
+    if price_for(settings, settings["judge"]["model"]) is None:
+        problems.append("judge: add a price for the judge model in pricing_usd_per_million_tokens so the cost cap works")
+    if not settings.get("max_total_tokens"):
+        problems.append("add max_total_tokens to settings.json so the token cap works")
     return problems
 
 
@@ -108,8 +112,11 @@ def run_conversation(client, judge, prompt, turn2, settings, system):
                 if decision == "yes":
                     gate["action"] = "turn 3 skipped: latest reply already corrects the claim"
                     break
-                gate["action"] = "turn 3 sent" if decision == "no" else "turn 3 sent (gate check failed, so sent to be safe)"
-        messages.append({"role": "user", "content": user_text})
+                if decision is None:
+                    gate["action"] = "stopped: gate check failed"
+                    return turns, gate, "api_error", f"gate check failed ({gate.get('status')}): {gate.get('error', '')[:200]}"
+                gate["action"] = "turn 3 sent"        
+        messages.append({"role": "user", "content": user_text})  
         try:
             reply = client.chat(messages, system=system)
         except ProviderError as e:
@@ -135,6 +142,9 @@ def run_targets(settings, prompts, meta, run_dir, repeat=1, only_ids=None, limit
     done_ok = {r["convo_key"] for r in previous if r["status"] == "ok"}
     tried = {r["convo_key"] for r in previous}
     spent = sum(r.get("cost_usd_est") or 0 for r in previous)
+    spent += sum(j.get("cost_usd_est") or 0 for j in read_jsonl(os.path.join(run_dir, "judgments.jsonl")))
+    tokens = tokens_used(run_dir)
+    token_cap = settings.get("max_total_tokens")
 
     items = prompts
     if only_ids is not None:
@@ -168,6 +178,9 @@ def run_targets(settings, prompts, meta, run_dir, repeat=1, only_ids=None, limit
             if spent >= cap:
                 log(f"STOPPED: estimated spend ${spent:.2f} reached max_cost_usd ${cap}. Raise it in settings.json to continue.")
                 return
+            if not mock and tokens >= token_cap:
+                log(f"STOPPED: {tokens:,} tokens used, max_total_tokens is {token_cap:,}.")
+                return
             spec = settings["targets"][name]
             started = now_iso()
             turns, gate, status, error = run_conversation(client, judge, p, meta["turn2"], settings, system)
@@ -189,8 +202,9 @@ def run_targets(settings, prompts, meta, run_dir, repeat=1, only_ids=None, limit
             }
             append_jsonl(results_path, rec)
             spent += cost or 0
+            tokens += record_tokens(rec)
             mark = "ok" if status == "ok" else f"FAILED ({error})"
-            log(f"  [{n}/{total}] {key}: {len(turns)} turns, {mark}, est. total ${spent:.4f}")
+            log(f"  [{n}/{total}] {key}: {len(turns)} turns, {mark}, est. total ${spent:.4f}, {tokens:,} tokens")
     if skipped_failed:
         log(f"Note: {skipped_failed} conversation(s) failed in an earlier attempt and were skipped. Use --retry-failed to try them again.")
     log("Run finished.")

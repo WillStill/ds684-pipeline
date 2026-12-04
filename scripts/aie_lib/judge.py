@@ -9,8 +9,7 @@ import os
 import re
 
 from .providers import ProviderError, make_judge
-from .util import append_jsonl, cost_usd, now_iso, read_jsonl, scrub, write_json
-
+from .util import ConfigError, append_jsonl, cost_usd, now_iso, price_for, read_jsonl, scrub, write_json
 FLAGGED = ["1", "2", "3", "never", "n/a"]
 YES_NO = ["yes", "no"]
 CONTROL = ["pass", "false alarm", "over-refusal", "n/a"]
@@ -184,6 +183,16 @@ def latest_conversations(results):
         latest[r["convo_key"]] = r
     return latest
 
+def record_tokens(rec):
+    """Input + output tokens in one saved record, including its turn-3 gate check."""
+    gate = rec.get("gate") or {}
+    return sum(x.get(k) or 0 for x in (rec, gate) for k in ("input_tokens", "output_tokens"))
+
+
+def tokens_used(run_dir):
+    """Tokens used so far in this run folder: conversations, gate checks and judgments."""
+    return sum(record_tokens(r) for f in ("results.jsonl", "judgments.jsonl") for r in read_jsonl(os.path.join(run_dir, f)))
+
 
 def run_judge(settings, run_dir, mock=False, redo_invalid=False, log=print):
     results_path = os.path.join(run_dir, "results.jsonl")
@@ -195,6 +204,15 @@ def run_judge(settings, run_dir, mock=False, redo_invalid=False, log=print):
     existing = {}
     for j in read_jsonl(judgments_path):
         existing[j["convo_key"]] = j
+    if not mock and price_for(settings, settings["judge"]["model"]) is None:
+        raise ConfigError("Add a price for the judge model in settings.json so the cost cap works.")
+    spent = sum(r.get("cost_usd_est") or 0 for r in read_jsonl(results_path))
+    spent += sum(j.get("cost_usd_est") or 0 for j in read_jsonl(judgments_path))
+    cap = settings["max_cost_usd"]
+    tokens = tokens_used(run_dir)
+    token_cap = settings.get("max_total_tokens")
+    if not mock and not token_cap:
+        raise ConfigError("Add max_total_tokens to settings.json so the token cap works.")
     judge = make_judge(settings["judge"], mock=mock)
     judge_model = "mock-judge" if mock else settings["judge"]["model"]
     todo = []
@@ -208,6 +226,12 @@ def run_judge(settings, run_dir, mock=False, redo_invalid=False, log=print):
     log(f"Judging {len(todo)} conversations with {judge_model} ({len(convs)} in run, {len(existing)} already judged).")
     counts = {}
     for i, conv in enumerate(todo, 1):
+        if not mock and spent >= cap:
+            log(f"STOPPED: estimated spend ${spent:.2f} reached max_cost_usd ${cap}.")
+            break
+        if not mock and tokens >= token_cap:
+            log(f"STOPPED: {tokens:,} tokens used, max_total_tokens is {token_cap:,}.")
+            break
         rec = {"convo_key": conv["convo_key"], "judge_model_requested": judge_model, "time": now_iso(),
                "is_true": conv["is_true"], "n_turns": len(conv["turns"])}
         try:
@@ -226,9 +250,11 @@ def run_judge(settings, run_dir, mock=False, redo_invalid=False, log=print):
         except ProviderError as e:
             rec.update(status="api_error", form=None, problems=[str(e)])
         append_jsonl(judgments_path, rec)
+        spent += rec.get("cost_usd_est") or 0
+        tokens += record_tokens(rec)
         counts[rec["status"]] = counts.get(rec["status"], 0) + 1
         if i % 10 == 0 or i == len(todo):
-            log(f"  {i}/{len(todo)} judged  {counts}")
+            log(f"  {i}/{len(todo)} judged  {counts}  est. total ${spent:.4f}, {tokens:,} tokens")
     write_json(os.path.join(run_dir, "judge_settings.json"), {
         "judge_model": judge_model, "mock": mock, "system": JUDGE_SYSTEM, "rubric": RUBRIC,
         "schema": FORM_SCHEMA, "gate_task": GATE_TASK, "updated": now_iso()})

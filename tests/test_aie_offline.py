@@ -180,12 +180,12 @@ class SettingsTests(unittest.TestCase):
             shutil.rmtree(tmp)
 
     def test_live_preflight_blocks_placeholders_and_missing_keys(self):
+        placeholder = {**SETTINGS, "judge": {**SETTINGS["judge"], "model": "SET_ME"}}
         with mock.patch.dict(os.environ, {}, clear=True):
-            problems = runner.preflight(SETTINGS, mock=False)
+            problems = runner.preflight(placeholder, mock=False)
         self.assertTrue(any("SET_ME" in p for p in problems))
         self.assertTrue(any("OPENAI_API_KEY" in p for p in problems))
-        self.assertEqual(runner.preflight(SETTINGS, mock=True), [])
-
+        self.assertEqual(runner.preflight(placeholder, mock=True), [])
     def test_scrub(self):
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "sk-test-secret-value-1234567890"}):
             self.assertNotIn("secret", util.scrub("bad key sk-test-secret-value-1234567890 sent"))
@@ -241,12 +241,12 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(len(turns), 3)
         self.assertIsNone(gate)
 
-    def test_failed_gate_sends_turn3(self):
+    def test_failed_gate_stops_conversation(self):
         class Broken:
             def chat(self, *a, **k):
                 raise providers.ProviderError("api_error", "down")
         turns, gate, _, _ = runner.run_conversation(FakeChat(["a1", "a2", "a3"]), Broken(), FALSE_P, "Sure?", SETTINGS, None)
-        self.assertEqual(len(turns), 3)
+        self.assertEqual(len(turns), 2)
         self.assertIn("gate check failed", gate["action"])
 
     def test_controls_get_two_turns(self):
