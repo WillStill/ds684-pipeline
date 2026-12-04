@@ -16,3 +16,5 @@ aie/runs/test_*/
 *credentials*.json
 *-auth.json
 secrets*
+# Office lock files (created while a file is open in Excel or Word)
+~$*

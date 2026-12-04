@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "model": "gemini-3.5-flash-lite",
+    "mock": false,
+    "prompt_sha256": "9617fb1732277ee427e734d18df0b0f76924675ba538efea2307429e357664f7",
+    "judge": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "temperature": 0,
+      "max_output_tokens": 4096
+    },
+    "cases_sha256": "6c584ba331d6acc2b08de6e6059771b51b1a7275e08e70cd82b140d79a0112d3"
+  },
+  "created": "2026-12-04T11:57:26+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "model": "gpt-5.6-luna",
+    "mock": false,
+    "prompt_sha256": "5d4023b7b69f268a918e475641c793c2604e3610017a63dbedb9a03a3f285b3b",
+    "effort": "model default",
+    "max_tokens": 4096
+  },
+  "created": "2026-12-04T11:37:43+00:00"
+}
