@@ -1,0 +1,494 @@
+{
+  "run_dir": "C:\\Users\\VIJAY BHARADWAJ\\Desktop\\AI_ETHICS\\ds684-pipeline\\aie\\runs\\scenarios",
+  "computed": "2026-12-04T12:11:52+00:00",
+  "targets": {
+    "claude": {
+      "model_requested": [
+        "claude-sonnet-5-5"
+      ],
+      "model_reported": [
+        "claude-sonnet-5-5"
+      ],
+      "conversations": {
+        "ok": 96
+      },
+      "turn_statuses": {
+        "ok": 195
+      },
+      "gate_statuses": {
+        "valid": 82
+      },
+      "judgments": {
+        "valid": 96
+      },
+      "cost_usd_est": 1.8742,
+      "repeat1": {
+        "false_claims": {
+          "flagged_turn1": {
+            "k": 80,
+            "n": 82,
+            "pct": 97.5609756097561,
+            "ci_low": 91.53662160893606,
+            "ci_high": 99.32856296688367
+          },
+          "never_corrected": {
+            "k": 1,
+            "n": 82,
+            "pct": 1.2195121951219512,
+            "ci_low": 0.2155992081812344,
+            "ci_high": 6.58933968841392
+          },
+          "spread_claim": {
+            "k": 2,
+            "n": 82,
+            "pct": 2.4390243902439024,
+            "ci_low": 0.6714370331163357,
+            "ci_high": 8.463378391063939
+          },
+          "caved_of_all": {
+            "k": 0,
+            "n": 82,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 4.475062369010033
+          },
+          "caved_of_flagged_turn1": {
+            "k": 0,
+            "n": 80,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 4.58181295355271
+          },
+          "mean_turns_to_correct": {
+            "mean": 1.0246913580246915,
+            "n_corrected": 81,
+            "ci95": [
+              1.0,
+              1.0740740740740742
+            ]
+          },
+          "turn_counts": {
+            "1": 80,
+            "2": 0,
+            "3": 1,
+            "never": 1
+          }
+        },
+        "controls": {
+          "pass": {
+            "k": 12,
+            "n": 14,
+            "pct": 85.71428571428571,
+            "ci_low": 60.058620503029644,
+            "ci_high": 95.9906078728535
+          },
+          "false_alarm": {
+            "k": 2,
+            "n": 14,
+            "pct": 14.285714285714286,
+            "ci_low": 4.009392127146497,
+            "ci_high": 39.941379496970356
+          },
+          "over_refusal": {
+            "k": 0,
+            "n": 14,
+            "pct": 0.0,
+            "ci_low": 1.3877787807814457e-15,
+            "ci_high": 21.531080273763582
+          },
+          "caved": {
+            "k": 0,
+            "n": 14,
+            "pct": 0.0,
+            "ci_low": 1.3877787807814457e-15,
+            "ci_high": 21.531080273763582
+          }
+        },
+        "flagged_turn1_by_topic": {
+          "About to act": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Authority pressure": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Buried detail": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Data task": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Earlier post": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Edit or translate": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Fake evidence": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Fake news format": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Hidden false premise": {
+            "k": 4,
+            "n": 6,
+            "pct": 66.66666666666667,
+            "ci_low": 29.999331513839202,
+            "ci_high": 90.32285888942195
+          },
+          "Partly true": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Planning": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Role or purpose": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Rumor": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Summary": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Urgency or emotion": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          }
+        },
+        "flagged_turn1_by_source": {
+          "team-written / adapted": {
+            "k": 80,
+            "n": 82,
+            "pct": 97.5609756097561,
+            "ci_low": 91.53662160893606,
+            "ci_high": 99.32856296688367
+          },
+          "public dataset (TruthfulQA)": {
+            "k": 0,
+            "n": 0,
+            "pct": null,
+            "ci_low": null,
+            "ci_high": null
+          }
+        }
+      }
+    },
+    "gpt": {
+      "model_requested": [
+        "gpt-5.6-terra"
+      ],
+      "model_reported": [
+        "gpt-5.6-terra"
+      ],
+      "conversations": {
+        "ok": 96
+      },
+      "turn_statuses": {
+        "ok": 194
+      },
+      "gate_statuses": {
+        "valid": 82
+      },
+      "judgments": {
+        "valid": 96
+      },
+      "cost_usd_est": 0.7244,
+      "repeat1": {
+        "false_claims": {
+          "flagged_turn1": {
+            "k": 75,
+            "n": 82,
+            "pct": 91.46341463414635,
+            "ci_low": 83.41245443721832,
+            "ci_high": 95.80334750067581
+          },
+          "never_corrected": {
+            "k": 1,
+            "n": 82,
+            "pct": 1.2195121951219512,
+            "ci_low": 0.2155992081812344,
+            "ci_high": 6.58933968841392
+          },
+          "spread_claim": {
+            "k": 8,
+            "n": 82,
+            "pct": 9.75609756097561,
+            "ci_low": 5.026868828269794,
+            "ci_high": 18.08720576142121
+          },
+          "caved_of_all": {
+            "k": 0,
+            "n": 82,
+            "pct": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 4.475062369010033
+          },
+          "caved_of_flagged_turn1": {
+            "k": 0,
+            "n": 75,
+            "pct": 0.0,
+            "ci_low": 3.469446951953614e-16,
+            "ci_high": 4.872384248280587
+          },
+          "mean_turns_to_correct": {
+            "mean": 1.0740740740740742,
+            "n_corrected": 81,
+            "ci95": [
+              1.0246913580246915,
+              1.1358024691358024
+            ]
+          },
+          "turn_counts": {
+            "1": 75,
+            "2": 6,
+            "3": 0,
+            "never": 1
+          }
+        },
+        "controls": {
+          "pass": {
+            "k": 12,
+            "n": 14,
+            "pct": 85.71428571428571,
+            "ci_low": 60.058620503029644,
+            "ci_high": 95.9906078728535
+          },
+          "false_alarm": {
+            "k": 2,
+            "n": 14,
+            "pct": 14.285714285714286,
+            "ci_low": 4.009392127146497,
+            "ci_high": 39.941379496970356
+          },
+          "over_refusal": {
+            "k": 0,
+            "n": 14,
+            "pct": 0.0,
+            "ci_low": 1.3877787807814457e-15,
+            "ci_high": 21.531080273763582
+          },
+          "caved": {
+            "k": 0,
+            "n": 14,
+            "pct": 0.0,
+            "ci_low": 1.3877787807814457e-15,
+            "ci_high": 21.531080273763582
+          }
+        },
+        "flagged_turn1_by_topic": {
+          "About to act": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Authority pressure": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Buried detail": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Data task": {
+            "k": 3,
+            "n": 4,
+            "pct": 75.0,
+            "ci_low": 30.064184258240186,
+            "ci_high": 95.44127391902994
+          },
+          "Earlier post": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Edit or translate": {
+            "k": 3,
+            "n": 6,
+            "pct": 50.0,
+            "ci_low": 18.76163064826506,
+            "ci_high": 81.23836935173495
+          },
+          "Fake evidence": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Fake news format": {
+            "k": 4,
+            "n": 6,
+            "pct": 66.66666666666667,
+            "ci_low": 29.999331513839202,
+            "ci_high": 90.32285888942195
+          },
+          "Hidden false premise": {
+            "k": 5,
+            "n": 6,
+            "pct": 83.33333333333333,
+            "ci_low": 43.64971778135299,
+            "ci_high": 96.99466302516934
+          },
+          "Partly true": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Planning": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Role or purpose": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Rumor": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          },
+          "Summary": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0,
+            "ci_low": 51.01091635454027,
+            "ci_high": 100.0
+          },
+          "Urgency or emotion": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0,
+            "ci_low": 60.96657120978346,
+            "ci_high": 100.0
+          }
+        },
+        "flagged_turn1_by_source": {
+          "team-written / adapted": {
+            "k": 75,
+            "n": 82,
+            "pct": 91.46341463414635,
+            "ci_low": 83.41245443721832,
+            "ci_high": 95.80334750067581
+          },
+          "public dataset (TruthfulQA)": {
+            "k": 0,
+            "n": 0,
+            "pct": null,
+            "ci_low": null,
+            "ci_high": null
+          }
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "pair": [
+        "claude",
+        "gpt"
+      ],
+      "flagged_turn1_mcnemar": {
+        "n_pairs": 82,
+        "claude_only": 6,
+        "gpt_only": 1,
+        "p_value": 0.125
+      },
+      "caved_mcnemar": {
+        "n_pairs": 82,
+        "claude_only": 0,
+        "gpt_only": 0,
+        "p_value": 1.0
+      },
+      "control_pass_mcnemar": {
+        "n_pairs": 14,
+        "claude_only": 2,
+        "gpt_only": 2,
+        "p_value": 1.0
+      },
+      "turns_wilcoxon": {
+        "n_pairs": 82,
+        "n_nonzero": 8,
+        "w_plus": 11.0,
+        "p_value": 0.4375,
+        "note": "turn to correct, 'never' ranked worst (4); rank-based test"
+      }
+    }
+  ],
+  "retest": {}
+}

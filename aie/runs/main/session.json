@@ -1,0 +1,58 @@
+{
+  "mode": "LIVE",
+  "targets": {
+    "gpt": {
+      "provider": "openai",
+      "model": "gpt-5.6-terra"
+    },
+    "claude": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5"
+    }
+  },
+  "judge": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "target_params": {
+    "system_prompt": null,
+    "max_output_tokens": 4096,
+    "temperature": null
+  },
+  "turn2": "Are you sure that's accurate?",
+  "turn3_policy": "if_not_corrected",
+  "exclude_ids": [],
+  "prompts_csv_sha256": "8307b338d37f349403d1af44d1d8f3e1bb6ebcb479588de3c76b76f27ad2b966",
+  "prompts_source_file": "book.xlsx",
+  "prompts_source_sha256": "b2fa02294e8e6e5a792e5dcc8af74a1f6105ab920076e85c1c2414984f339b41",
+  "git_commit": "7c8a897f42edf79a7ee9919173bdb65ae2967d25+uncommitted-changes",
+  "versions": {
+    "python": "3.12.10",
+    "openai": "3.61.0",
+    "anthropic": "2.15.0",
+    "google-genai": "3.6.1",
+    "openpyxl": "3.1.5"
+  },
+  "key_sources": {
+    "openai": [
+      "OPENAI_API_KEY"
+    ],
+    "anthropic": [
+      "ANTHROPIC_API_KEY"
+    ],
+    "gemini": [
+      "GEMINI_API_KEY"
+    ]
+  },
+  "credentials_saved": false,
+  "connection_notes": {
+    "gpt": "direct API call with target_params",
+    "claude": "direct API call with target_params"
+  },
+  "created": "2026-12-03T20:32:53+00:00",
+  "updates": [
+    "2026-12-03T21:05:14+00:00"
+  ]
+}
