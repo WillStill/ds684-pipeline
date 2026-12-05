@@ -40,8 +40,8 @@ Rule precision (flagged by the rule for a question, and judged to support that q
 
 | Document | Sections read | Relevant passages found by reading | Flagged by the script | Recall |
 |---|---|---|---|---|
-| System Card: Claude Sonnet 5.5 | 4.4.3 Election integrity; 6.3.2 Honesty and hallucinations (incl. 6.3.2.1-6.3.2.2) | 0 | 0 | n/a (no items) |
-| GPT-5.6 System Card | 5 Health (incl. 5.1 HealthBench); 6 Hallucinations (incl. 6.1 Performance in Cases Flagged by Users). No election section. | 0 | 0 | n/a (no items) |
+| System Card: Claude Sonnet 5.5 | 4.4.3 Election integrity; 6.3.2 Honesty and hallucinations (incl. 6.3.2.1-6.3.2.2) | 10 | 6 | 6/10 (60%) |
+| GPT-5.6 System Card | 5 Health (incl. 5.1 HealthBench); 6 Hallucinations (incl. 6.1 Performance in Cases Flagged by Users). No election section. | 8 | 1 | 1/8 (12%) |
 
 Recall is estimated on the listed sections only, not on whole documents.
 

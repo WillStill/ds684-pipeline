@@ -222,7 +222,16 @@
       "flagged": 14
     }
   },
-  "recall": {},
+  "recall": {
+    "anthropic_sonnet55_card": {
+      "flagged": 6,
+      "relevant": 10
+    },
+    "openai_gpt56_card": {
+      "flagged": 1,
+      "relevant": 8
+    }
+  },
   "final_labels": {
     "anthropic_aup|Q1": "Missing",
     "anthropic_aup|Q2": "Missing",
